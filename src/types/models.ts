@@ -1,0 +1,40 @@
+export type PackageUnit = 'g' | 'kg' | 'ml' | 'L' | '개입';
+export type FoodLocation = 'freezer' | 'fridge' | 'vegetable' | 'door';
+
+export interface Food {
+  id: string;
+  name: string;
+  icon: string;
+  category: string;
+  packageAmount: number | null;
+  packageUnit: PackageUnit;
+  quantity: number;
+  location: FoodLocation;
+  purchaseDate: string | null;
+  expirationDate: string | null;
+  memo: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface ShoppingItem {
+  id: string;
+  name: string;
+  quantityText: string;
+  completed: boolean;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface Settings { appName: string }
+
+export interface AppData {
+  schemaVersion: number;
+  foods: Food[];
+  shoppingItems: ShoppingItem[];
+  settings: Settings;
+  initializedAt: string;
+  updatedAt: string;
+}
+
+export type FoodDraft = Omit<Food, 'id' | 'createdAt' | 'updatedAt'>;
