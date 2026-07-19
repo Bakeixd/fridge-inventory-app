@@ -1,5 +1,5 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { STORAGE_KEY } from '@/constants/app';
+import { SCHEMA_VERSION, STORAGE_KEY } from '@/constants/app';
 import { createSeedData, loadData, recoverData } from '@/storage/storage';
 
 describe('저장 데이터', () => {
@@ -25,5 +25,14 @@ describe('저장 데이터', () => {
     const result = await loadData();
     expect(result.recovered).toBe(true);
     expect(await AsyncStorage.getItem(STORAGE_KEY)).toBe('{broken');
+  });
+  test('schemaVersion 1 음식의 카테고리를 변환하고 음식과 door 위치를 보존한다', () => {
+    const data = createSeedData(); const food = { ...data.foods[0], category: '야채', location: 'door', icon: '❓' };
+    const recovered = recoverData({ ...data, schemaVersion: 1, foods: [food] });
+    expect(recovered?.schemaVersion).toBe(SCHEMA_VERSION); expect(recovered?.foods).toHaveLength(1); expect(recovered?.foods[0]).toMatchObject({ category: 'vegetable', location: 'door', packageAmount: 350, packageUnit: 'g' });
+  });
+  test('기존 용량 없는 음식은 packageAmount와 packageUnit을 모두 null로 변환한다', () => {
+    const data = createSeedData(); const recovered = recoverData({ ...data, schemaVersion: 1, foods: [{ ...data.foods[0], packageAmount: null, packageUnit: 'g' }] });
+    expect(recovered?.foods[0]).toMatchObject({ packageAmount: null, packageUnit: null });
   });
 });
