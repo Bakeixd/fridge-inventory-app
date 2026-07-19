@@ -13,7 +13,7 @@
 
 ## 기술 스택과 환경
 
-Expo SDK 57, React Native 0.86, React 19, TypeScript strict, Expo Router, AsyncStorage, Jest를 사용합니다. Node.js 20 이상을 권장합니다. 이 프로젝트는 Node.js 24.11.1에서 검증했습니다.
+Expo SDK 57, React Native 0.86, React 19, TypeScript strict, Expo Router, AsyncStorage, Jest를 사용합니다. Node.js 24를 권장합니다. 이 프로젝트는 Node.js 24.11.1에서 검증했습니다.
 
 ## 설치 및 실행
 
@@ -45,3 +45,41 @@ npx expo export --platform web
 ## 향후 기능
 
 가족 공유 및 클라우드 동기화, 바코드/영수증 입력, 알림, 검색·필터를 우선 확장할 수 있습니다. 데이터 스키마 변경에는 migration을 함께 추가해야 합니다.
+
+## GitHub Actions와 웹 배포
+
+Pull Request와 `main` push에서는 TypeScript, ESLint, 전체 테스트, Expo Doctor를 실행합니다. `main`에 병합되면 같은 품질 검사를 통과한 정적 Expo Web 빌드를 GitHub 공식 Pages Actions로 배포합니다.
+
+- 배포 주소: <https://Bakeixd.github.io/fridge-inventory-app/>
+- Expo Router base URL: `/fridge-inventory-app`
+- Pages 활성화: GitHub 저장소의 **Settings → Pages → Build and deployment → Source**에서 **GitHub Actions**를 선택합니다.
+
+웹과 Android/iOS 앱은 각각 별도의 로컬 저장소를 사용합니다. 재고 데이터가 플랫폼 사이에서 자동 동기화되지 않으며, 브라우저 사이트 데이터나 저장 공간을 삭제하면 웹에서 저장한 재고 데이터가 삭제될 수 있습니다.
+
+## Expo EAS Android 빌드
+
+1. Expo 계정을 준비하고 이 저장소를 EAS 프로젝트에 연결합니다.
+2. Expo 계정의 Access Token을 생성합니다.
+3. GitHub 저장소의 **Settings → Secrets and variables → Actions**에서 `EXPO_TOKEN`이라는 Repository Secret을 등록합니다.
+
+토큰 실제 값은 코드, 문서, 로그에 기록하지 않습니다. 현재 workflow는 빌드만 시작하며 Google Play 자동 제출은 활성화하지 않았습니다.
+
+테스트용 APK는 `preview-*` 태그로 생성합니다.
+
+```powershell
+git checkout main
+git pull origin main
+git tag preview-0.1.0
+git push origin preview-0.1.0
+```
+
+Play Console 업로드용 AAB는 `v*` 태그로 생성합니다.
+
+```powershell
+git checkout main
+git pull origin main
+git tag v0.1.0
+git push origin v0.1.0
+```
+
+APK는 Android 기기에 직접 설치하는 테스트 파일입니다. AAB는 Play Store가 기기별 APK를 생성하도록 전달하는 게시용 번들이며 일반적으로 기기에 직접 설치하지 않습니다. GitHub Actions의 **EAS Android build** workflow를 수동 실행하고 `preview` 또는 `production` 프로필을 선택할 수도 있습니다.
