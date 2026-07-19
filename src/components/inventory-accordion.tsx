@@ -39,7 +39,7 @@ function Group({ location, foods, onFood, initiallyOpen = false }: { location: F
   return <View style={styles.group}>
     <Pressable accessibilityRole="button" accessibilityLabel={`${label} 목록`} accessibilityState={{ expanded: open }} aria-controls={panelId} onPress={() => setOpen(value => !value)} style={({ pressed }) => [styles.header, pressed && styles.pressed]}>
       <View style={styles.headerText}><Text style={styles.title}>{label}</Text><Text style={styles.summary}>{summary.kinds}종 · 총 {summary.quantity}개</Text></View>
-      <AppIcon name={open ? 'chevronUp' : 'chevronDown'} color={colors.primary} />
+      <AppIcon name={open ? 'chevronUp' : 'chevronDown'} color={colors.muted} />
     </Pressable>
     {open ? <View nativeID={panelId} style={styles.panel}>{foods.length ? sortInventory(foods).map(food => <Pressable key={food.id} accessibilityRole="button" accessibilityLabel={`${food.name} 상세 보기`} onPress={() => onFood(food)} style={({ pressed }) => [styles.row, pressed && styles.rowPressed]}>
       <View style={styles.icon}><Text style={styles.emoji}>{food.icon}</Text></View>

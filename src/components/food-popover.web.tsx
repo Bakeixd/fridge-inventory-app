@@ -17,10 +17,10 @@ export function FoodPopover({ visible, food, anchor, describedBy, onMouseEnter, 
   const level = expirationLevel(food.expirationDate);
   const urgent = level === 'expired' || level === 'today' || level === 'urgent';
   return createPortal(<div id={describedBy} role="tooltip" onMouseEnter={onMouseEnter} onMouseLeave={onMouseLeave} style={{ position: 'fixed', zIndex: 1200, left, top, width, maxHeight: 'min(320px,calc(100vh - 24px))', overflow: 'auto', boxSizing: 'border-box', padding: 12, border: '1px solid #e0e0e0', borderRadius: 11, background: '#1d1d1f', color: '#fff' }}>
-    <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}><span aria-hidden="true" style={{ fontSize: 34 }}>{food.icon}</span><strong style={{ font: '600 17px/22px system-ui' }}>{food.name}</strong></div>
+    <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}><span aria-hidden="true" className="food-emoji" style={{ fontSize: 34 }}>{food.icon}</span><strong style={{ font: '600 17px/22px Pretendard, sans-serif' }}>{food.name}</strong></div>
     <div style={{ ...line, marginTop: 8, color: urgent ? '#ffb4a9' : '#8fd3a9', fontWeight: 700 }}>유통기한 상태: {expirationStatusText(food.expirationDate)}</div>
     <div style={line}>{CATEGORY_LABEL[food.category]} · 수량 {food.quantity}</div><div style={line}>{LOCATION_LABEL[food.location]}</div>
     {amount ? <div style={line}>포장 용량 {amount}</div> : null}{food.purchaseDate ? <div style={line}>구입일 {food.purchaseDate}</div> : null}{food.expirationDate ? <div style={line}>유통기한 {food.expirationDate}</div> : null}{food.memo ? <div style={line}>메모 {food.memo}</div> : null}
   </div>, document.body);
 }
-const line = { marginTop: 3, color: '#cccccc', font: '400 14px/20px system-ui' } as const;
+const line = { marginTop: 3, color: '#d7d9dc', font: '400 14px/20px Pretendard, sans-serif' } as const;
