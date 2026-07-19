@@ -7,7 +7,9 @@ node_modules/
 .expo/
 .eas/
 dist/
+dist-*/
 web-build/
+coverage/
 expo-env.d.ts
 
 # Native
@@ -26,6 +28,7 @@ expo-env.d.ts
 npm-debug.*
 yarn-debug.*
 yarn-error.*
+*.log
 
 # macOS
 .DS_Store
@@ -39,6 +42,9 @@ yarn-error.*
 # build artifacts
 *.apk
 *.aab
+*.keystore
+*service-account*.json
+google-services.json
 
 # typescript
 *.tsbuildinfo
