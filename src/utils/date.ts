@@ -45,13 +45,20 @@ export function ddayText(expiration: string | null, today?: string): string {
   return days > 0 ? `D-${days}` : `D+${Math.abs(days)}`;
 }
 
-export type ExpirationLevel = 'free' | 'caution' | 'urgent' | 'today' | 'expired' | 'none';
+export type ExpirationLevel = 'free' | 'urgent' | 'today' | 'expired' | 'none';
 export function expirationLevel(expiration: string | null, today?: string): ExpirationLevel {
   if (!expiration) return 'none';
   const days = daysUntil(expiration, today);
   if (days < 0) return 'expired';
   if (days === 0) return 'today';
   if (days <= 3) return 'urgent';
-  if (days <= 7) return 'caution';
   return 'free';
+}
+
+export function expirationStatusText(expiration: string | null, today?: string): string {
+  if (!expiration) return '기한 미입력';
+  const days = daysUntil(expiration, today);
+  if (days < 0) return `${Math.abs(days)}일 지남`;
+  if (days === 0) return '오늘까지';
+  return `D-${days}`;
 }
