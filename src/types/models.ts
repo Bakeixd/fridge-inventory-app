@@ -1,13 +1,14 @@
-export type PackageUnit = 'g' | 'kg' | 'ml' | 'L' | '개입';
+export type PackageUnit = 'g' | 'kg' | 'ml' | 'L' | '개입' | '팩' | '봉' | '병' | '캔';
 export type FoodLocation = 'freezer' | 'fridge' | 'vegetable' | 'door';
+export type FoodCategory = 'vegetable' | 'fruit' | 'egg' | 'dairy' | 'meat' | 'seafood' | 'frozen' | 'processed' | 'sideDish' | 'kimchiPickle' | 'beverage' | 'sauceSeasoning' | 'grainNoodle' | 'tofuBean' | 'bakery' | 'snack' | 'readyMeal' | 'other';
 
 export interface Food {
   id: string;
   name: string;
   icon: string;
-  category: string;
+  category: FoodCategory;
   packageAmount: number | null;
-  packageUnit: PackageUnit;
+  packageUnit: PackageUnit | null;
   quantity: number;
   location: FoodLocation;
   purchaseDate: string | null;
