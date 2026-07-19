@@ -39,6 +39,13 @@
       "baseUrl": "/fridge-inventory-app",
       "typedRoutes": true,
       "reactCompiler": true
-    }
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "33ceb47e-e8f2-4514-a308-7e9a2d2e8f70"
+      }
+    },
+    "owner": "baeki"
   }
 }
