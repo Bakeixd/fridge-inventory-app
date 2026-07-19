@@ -11,6 +11,7 @@
       "icon": "./assets/expo.icon"
     },
     "android": {
+      "package": "com.bakeixd.fridgeinventory",
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
@@ -35,6 +36,7 @@
       ]
     ],
     "experiments": {
+      "baseUrl": "/fridge-inventory-app",
       "typedRoutes": true,
       "reactCompiler": true
     }
