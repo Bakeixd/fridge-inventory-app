@@ -44,14 +44,14 @@ describe('음식 폼 안정성', () => {
     expect(screen.getByLabelText('구입일').props.value).toBe('2025-01-02');
     expect(screen.getByLabelText('유통기한').props.value).toBe('2025-03-04');
   });
-  test('직접 고른 아이콘은 이름 변경에도 유지하고 자동 추천으로 되돌릴 수 있다', async () => {
+  test('직접 고른 이모지는 이름 변경에도 유지하고 자동 추천으로 되돌릴 수 있다', async () => {
     const screen = await render(<FoodFormBody initial={createEmptyDraft(new Date(2026, 6, 19))} editing={false} onClose={jest.fn()} onSave={jest.fn()} />);
-    await fireEvent.press(screen.getByLabelText('아이콘 직접 선택'));
-    await fireEvent.press(screen.getByLabelText('생선 아이콘'));
+    await fireEvent.press(screen.getByLabelText('이모지 직접 선택'));
+    await fireEvent.press(screen.getByLabelText('생선 이모지'));
     await fireEvent.changeText(screen.getByLabelText('음식 이름'), '우유');
-    expect(screen.getByLabelText('생선 아이콘').props.accessibilityState.selected).toBe(true);
-    await fireEvent.press(screen.getByLabelText('자동 아이콘 다시 적용'));
-    expect(screen.getByLabelText('우유 아이콘').props.accessibilityState.selected).toBe(true);
+    expect(screen.getByLabelText('생선 이모지').props.accessibilityState.selected).toBe(true);
+    await fireEvent.press(screen.getByLabelText('자동 추천 다시 적용'));
+    expect(screen.getByLabelText('우유 이모지').props.accessibilityState.selected).toBe(true);
   });
   test('직접 바꾼 유통기한은 이름 변경에도 유지하고 추천을 다시 적용할 수 있다', async () => {
     const screen = await render(<FoodFormBody initial={createEmptyDraft(new Date(2026, 6, 19))} editing={false} onClose={jest.fn()} onSave={jest.fn()} />);

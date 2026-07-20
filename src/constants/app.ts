@@ -2,7 +2,7 @@ import { FoodCategory, FoodLocation, PackageUnit } from '@/types/models';
 
 export const APP_NAME = '냉장고 뭐있지?';
 export const APP_VERSION = '1.0.0';
-export const SCHEMA_VERSION = 3;
+export const SCHEMA_VERSION = 4;
 export const STORAGE_KEY = '@fridge-helper/app-data';
 export const LOCATIONS: readonly FoodLocation[] = ['freezer', 'fridge', 'vegetable', 'door'];
 export const NEW_FOOD_LOCATIONS: readonly Exclude<FoodLocation, 'door'>[] = ['freezer', 'fridge', 'vegetable'];
