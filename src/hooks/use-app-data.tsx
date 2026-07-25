@@ -10,6 +10,7 @@ interface AppContextValue {
   data: AppData | null; loading: boolean; saving: boolean; error: string | null;
   addFood(draft: FoodDraft): boolean; updateFood(id: string, draft: FoodDraft): boolean;
   removeFood(id: string): void; changeQuantity(id: string, delta: number): void;
+  addRefrigerator(name: string): boolean; selectRefrigerator(id: string): void;
   addShopping(name: string, quantityText: string): boolean; toggleShopping(id: string): void;
   removeShopping(id: string): void; clearCompleted(): void; resetSeed(): Promise<void>; deleteAll(): Promise<void>; retry(): void;
 }
@@ -61,7 +62,8 @@ export function AppDataProvider({ children }: PropsWithChildren) {
   const addFood = (draft: FoodDraft) => {
     if (Object.keys(validateFood(draft)).length) return false;
     const stamp = new Date().toISOString();
-    const food: Food = { ...draft, name: draft.name.trim(), id: createId(), createdAt: stamp, updatedAt: stamp };
+    if (!latest.current) return false;
+    const food: Food = { ...draft, name: draft.name.trim(), id: createId(), refrigeratorId: latest.current.activeRefrigeratorId, createdAt: stamp, updatedAt: stamp };
     commit({ type: 'addFood', food }); return true;
   };
   const updateFood = (id: string, draft: FoodDraft) => { if (Object.keys(validateFood(draft)).length) return false; commit({ type: 'updateFood', id, draft, now: new Date().toISOString() }); return true; };
@@ -69,6 +71,12 @@ export function AppDataProvider({ children }: PropsWithChildren) {
     const trimmed = name.trim(); if (!trimmed) return false;
     const stamp = new Date().toISOString(); const item: ShoppingItem = { id: createId(), name: trimmed, quantityText: quantityText.trim(), completed: false, createdAt: stamp, updatedAt: stamp };
     commit({ type: 'addShopping', item }); return true;
+  };
+  const addRefrigerator = (name: string) => {
+    const trimmed = name.trim();
+    if (!trimmed || !latest.current || latest.current.refrigerators.some(item => item.name.toLocaleLowerCase('ko') === trimmed.toLocaleLowerCase('ko'))) return false;
+    commit({ type: 'addRefrigerator', refrigerator: { id: createId(), name: trimmed, createdAt: new Date().toISOString() } });
+    return true;
   };
   const replacePersisted = async (next: AppData, clearFirst = false) => {
     latest.current = next; if (mounted.current) setData(next);
@@ -79,6 +87,6 @@ export function AppDataProvider({ children }: PropsWithChildren) {
   const deleteAll = async () => { const blank = createSeedData(); blank.foods = []; try { await replacePersisted(blank, true); } catch { if (mounted.current) { setError('삭제 상태를 저장하지 못했습니다. 다시 저장해 주세요.'); Alert.alert('삭제 실패', '저장소의 데이터를 삭제할 수 없습니다. 최신 화면 상태를 유지합니다.'); } } };
   const retry = () => { if (!latest.current) { initialize(); return; } void queue.enqueue(() => saveData(latest.current as AppData)).then(() => { if (mounted.current) setError(null); }).catch(cause => { if (__DEV__) console.warn('재저장 실패', cause); if (mounted.current) setError('최신 상태를 저장하지 못했습니다. 다시 시도해 주세요.'); }); };
 
-  return <AppContext.Provider value={{ data, loading, saving, error, addFood, updateFood, removeFood: id => commit({ type: 'removeFood', id }), changeQuantity: (id, delta) => commit({ type: 'changeQuantity', id, delta, now: new Date().toISOString() }), addShopping, toggleShopping: id => commit({ type: 'toggleShopping', id, now: new Date().toISOString() }), removeShopping: id => commit({ type: 'removeShopping', id }), clearCompleted: () => commit({ type: 'clearCompleted' }), resetSeed, deleteAll, retry }}>{children}</AppContext.Provider>;
+  return <AppContext.Provider value={{ data, loading, saving, error, addFood, updateFood, removeFood: id => commit({ type: 'removeFood', id }), changeQuantity: (id, delta) => commit({ type: 'changeQuantity', id, delta, now: new Date().toISOString() }), addRefrigerator, selectRefrigerator: id => commit({ type: 'selectRefrigerator', id }), addShopping, toggleShopping: id => commit({ type: 'toggleShopping', id, now: new Date().toISOString() }), removeShopping: id => commit({ type: 'removeShopping', id }), clearCompleted: () => commit({ type: 'clearCompleted' }), resetSeed, deleteAll, retry }}>{children}</AppContext.Provider>;
 }
 export function useAppData(): AppContextValue { const context = useContext(AppContext); if (!context) throw new Error('AppDataProvider가 필요합니다.'); return context; }

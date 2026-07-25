@@ -35,4 +35,28 @@ describe('저장 데이터', () => {
     const data = createSeedData(); const recovered = recoverData({ ...data, schemaVersion: 1, foods: [{ ...data.foods[0], packageAmount: null, packageUnit: 'g' }] });
     expect(recovered?.foods[0]).toMatchObject({ packageAmount: null, packageUnit: null });
   });
+  test('schemaVersion 4 데이터의 모든 음식을 기본 냉장고에 보존한다', () => {
+    const data = createSeedData();
+    const legacyFood = { ...data.foods[0] } as Partial<typeof data.foods[number]>;
+    delete legacyFood.refrigeratorId;
+    const legacy = { ...data, schemaVersion: 4, refrigerators: undefined, activeRefrigeratorId: undefined, foods: [legacyFood] };
+    const recovered = recoverData(legacy);
+    expect(recovered?.schemaVersion).toBe(SCHEMA_VERSION);
+    expect(recovered?.refrigerators).toHaveLength(1);
+    expect(recovered?.refrigerators[0].name).toBe('기본 냉장고');
+    expect(recovered?.foods).toHaveLength(1);
+    expect(recovered?.foods[0].refrigeratorId).toBe(recovered?.refrigerators[0].id);
+  });
+  test('여러 냉장고와 각 음식의 소속을 그대로 복구한다', () => {
+    const data = createSeedData();
+    const second = { id: 'second-fridge', name: '김치냉장고', createdAt: data.updatedAt };
+    const recovered = recoverData({
+      ...data,
+      refrigerators: [...data.refrigerators, second],
+      activeRefrigeratorId: second.id,
+      foods: [{ ...data.foods[0], refrigeratorId: second.id }],
+    });
+    expect(recovered?.activeRefrigeratorId).toBe(second.id);
+    expect(recovered?.foods[0].refrigeratorId).toBe(second.id);
+  });
 });
