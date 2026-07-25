@@ -2,8 +2,15 @@ export type PackageUnit = 'g' | 'kg' | 'ml' | 'L' | '개입' | '팩' | '봉' | '
 export type FoodLocation = 'freezer' | 'fridge' | 'vegetable' | 'door';
 export type FoodCategory = 'vegetable' | 'fruit' | 'egg' | 'dairy' | 'meat' | 'seafood' | 'frozen' | 'processed' | 'sideDish' | 'kimchiPickle' | 'beverage' | 'sauceSeasoning' | 'grainNoodle' | 'tofuBean' | 'bakery' | 'snack' | 'readyMeal' | 'other';
 
+export interface Refrigerator {
+  id: string;
+  name: string;
+  createdAt: string;
+}
+
 export interface Food {
   id: string;
+  refrigeratorId: string;
   name: string;
   icon: string;
   category: FoodCategory;
@@ -31,6 +38,8 @@ export interface Settings { appName: string }
 
 export interface AppData {
   schemaVersion: number;
+  refrigerators: Refrigerator[];
+  activeRefrigeratorId: string;
   foods: Food[];
   shoppingItems: ShoppingItem[];
   settings: Settings;
@@ -38,4 +47,4 @@ export interface AppData {
   updatedAt: string;
 }
 
-export type FoodDraft = Omit<Food, 'id' | 'createdAt' | 'updatedAt'>;
+export type FoodDraft = Omit<Food, 'id' | 'refrigeratorId' | 'createdAt' | 'updatedAt'>;
